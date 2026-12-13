@@ -152,6 +152,8 @@
   .pet figcaption { order:-1; padding-bottom:14px; text-align:right; }
   .pet b { display:block; font:700 22px/1.2 var(--sans); letter-spacing:-.015em; }
   .pet figcaption span { color:#555; font-size:15px; }
+  /* Samba is cut off at the frame's left edge: fade it out */
+  .samba .pet-pic { -webkit-mask-image:linear-gradient(90deg, transparent, #000 22%); mask-image:linear-gradient(90deg, transparent, #000 22%); }
   @media (prefers-reduced-motion:reduce) { .js .pet-pic img.reveal { transform:none; transition:none; } }
 
 
@@ -353,6 +355,10 @@
           <li><b lang="tr">Selçuk Üniversitesi</b>Studied civil engineering in <span lang="tr">Konya</span>.</li>
           <li><b lang="tr">Kurtuluş İnşaat</b>Construction work in Ankara.</li></ul></div>
       </div>
+      <figure class="pet samba">
+        <div class="pet-pic"><img class="reveal" src="img/samba.png" alt="Samba, a white long-haired cat, lying down" width="549" height="420"></div>
+        <figcaption><b>Samba</b><span><span lang="tr">Ali</span>’s cat.</span></figcaption>
+      </figure>
       <nav class="pager" aria-label="Other profiles"><a href="#ege">← <span lang="tr">Ömer Ege</span></a><a href="#gokhan"><span lang="tr">Gökhan</span> →</a></nav>
     </div>
   </section>
