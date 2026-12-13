@@ -162,7 +162,9 @@
   .intro .lead { margin-bottom:28px; }
   .intro + .cols { margin-top:0; }
   .walker { overflow:hidden; height:clamp(220px, 30vw, 360px); margin-right:clamp(0px, 4vw, 48px); }
-  .walker.small { height:clamp(170px, 22vw, 260px); }
+  .walker.small { height:clamp(170px, 22vw, 260px); position:relative; }
+  /* the sign keeps its colours; Ali stays black and white like the other figures */
+  .walker .tint { position:absolute; top:0; left:0; filter:none; clip-path:polygon(8% 2.5%, 91.5% 0, 93% 39.5%, 9.5% 41%); }
   .walker img { display:block; height:100%; width:auto; filter:grayscale(1) contrast(1.05); }   /* matches the headshots */
   .js .walker img.reveal { opacity:1; transform:translateY(100%); transition:transform 1.1s cubic-bezier(.2,.8,.2,1) .3s; }
   .js .walker img.reveal.in { transform:none; }
@@ -352,7 +354,7 @@
           <h2 id="ali-h" lang="tr">Ali<small>Peksarı</small></h2>
           <p class="lead reveal">A civil engineer from <span lang="tr">Konya</span>, and the father of <span lang="tr">Gökhan</span> and <span lang="tr">Gökçe</span>. He studied at <span lang="tr">Selçuk</span> University and built his career in construction in Ankara.</p>
         </div>
-        <div class="walker small"><img class="reveal" src="img/ali-sign.png" alt="Ali in the stands, holding up a hand-made sign: Thankful to not be a Red Raider, #GoPanthers" width="378" height="640"></div>
+        <div class="walker small"><img class="reveal" src="img/ali-sign.png" alt="Ali in the stands, holding up a hand-made sign: Thankful to not be a Red Raider, #GoPanthers" width="378" height="640"><img class="reveal tint" aria-hidden="true" src="img/ali-sign.png" alt="" width="378" height="640"></div>
       </div>
       <div class="cols reveal">
         <dl class="facts"><dt>Field</dt><dd>Civil engineering</dd><dt>Studied</dt><dd lang="tr">Selçuk Üniversitesi</dd><dt>School</dt><dd lang="tr">Konya Erkek Sanat Lisesi</dd><dt>Worked</dt><dd>Construction in Ankara, including <span lang="tr">Kurtuluş İnşaat</span></dd><dt>Children</dt><dd lang="tr"><a href="#gokhan">Gökhan Peksarı</a>, <a href="#gokce">Gökçe Peksarı Eroğlu</a></dd></dl>
