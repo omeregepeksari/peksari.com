@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f2b90c">
 <title>Peksarı</title>
-<meta name="description" content="The Peksarı family: Gökhan Peksarı and Gökçe Peksarı Eroğlu of Dogostore; Eylül Ece, IED Barcelona graduate; Ömer Ege, Saint Martin's University basketball.">
+<meta name="description" content="The Peksarı family: Gökhan Peksarı and Gökçe Peksarı Eroğlu, co-founders of Dogostore; Ali Peksarı, civil engineer; Eylül Ece, IED Barcelona graduate; Ömer Ege, Saint Martin's University basketball.">
 <style>
   :root {
     --yellow:#f2b90c; --black:#111111; --ink:#1b1b1b; --paper:#f7f5ef; --dim:#a9a9a9;
@@ -182,6 +182,16 @@
   .press li a:hover b { text-decoration-thickness:2px; }
   .press li > span { display:block; color:#3d3d3d; font-size:15px; margin-top:4px; }
 
+
+  /* Monogram stands in where there is no photo yet */
+  .mono { display:grid; place-items:center; background:var(--yellow); color:var(--black); font:700 18px var(--sans); letter-spacing:.02em; filter:none; }
+  .portrait.mono { font-size:34px; }
+  /* Experience: role, company, dates */
+  .exp { margin-top:clamp(32px, 5vw, 56px); }
+  .exp li small { display:block; font:600 12px var(--text); letter-spacing:.08em; text-transform:uppercase; color:#6b6b6b; margin-bottom:4px; }
+  .exp li em { display:block; font-style:normal; font-weight:500; }
+  .exp li > span { display:block; color:#3d3d3d; font-size:15px; margin-top:2px; }
+
   /* Three worlds */
   .worlds { background:var(--paper); color:var(--black); padding:clamp(72px, 10vw, 128px) 0; display:flex; flex-direction:column; }
   .worlds > .wrap:first-child { width:100%; flex:1; }
@@ -293,24 +303,30 @@
   <section class="family dark view" id="family" tabindex="-1" aria-labelledby="fam">
     <div class="wrap">
       <p class="eyebrow">The family</p>
-      <h2 id="fam">Four people, one name.</h2>
+      <h2 id="fam">Five people, one name.</h2>
       <ul class="people">
+        <li class="person reveal">
+          <span class="thumb mono" aria-hidden="true">AP</span>
+          <h3 lang="tr"><a class="open" href="#ali">Ali</a><small>Peksarı</small></h3>
+          <p class="role">Civil engineer<span>Father of <span lang="tr">Gökhan</span> and <span lang="tr">Gökçe</span>. Studied at <span lang="tr">Selçuk</span> University and worked in construction in Ankara.</span></p>
+          <p class="tag">Engineering</p>
+        </li>
         <li class="person reveal">
           <img class="thumb" src="img/gokhan.jpg" alt="" width="56" height="56">
           <h3 lang="tr"><a class="open" href="#gokhan">Gökhan</a><small>Peksarı</small></h3>
-          <p class="role">Dogostore<span>Founded the company together with his sister, <span lang="tr">Gökçe Eroğlu</span>.</span></p>
+          <p class="role">Co-founder, Dogostore<span>Founded the company together with his sister, <span lang="tr">Gökçe Eroğlu</span>.</span></p>
           <p class="tag">Business</p>
         </li>
         <li class="person reveal">
           <img class="thumb" src="img/gokce.jpg" alt="" width="56" height="56">
           <h3 lang="tr"><a class="open" href="#gokce">Gökçe</a><small>Peksarı Eroğlu</small></h3>
-          <p class="role">Dogostore<span>Built Dogostore side by side with her brother, Gökhan.</span></p>
+          <p class="role">Co-founder, Dogostore<span>Built Dogostore side by side with her brother, Gökhan.</span></p>
           <p class="tag">Business</p>
         </li>
         <li class="person reveal">
           <img class="thumb" src="img/eylul.jpg" alt="" width="56" height="56">
           <h3 lang="tr"><a class="open" href="#eylul">Eylül Ece</a><small>Peksarı</small></h3>
-          <p class="role">Designer, IED Barcelona graduate<span>Recently graduated from the Istituto Europeo di Design in Barcelona.</span></p>
+          <p class="role">Graphic designer, Summa Branding<span>A graduate of IED Barcelona, now designing for Summa Branding in Barcelona.</span></p>
           <p class="tag">Design</p>
         </li>
         <li class="person reveal">
@@ -323,6 +339,24 @@
     </div>
   </section>
 
+  <section class="profile view" id="ali" tabindex="-1" aria-labelledby="ali-h">
+    <div class="wrap">
+      <a class="back" href="#family">← The family</a>
+      <span class="portrait mono" aria-hidden="true">AP</span>
+      <p class="eyebrow">Engineering · <span lang="tr">Konya</span> · Ankara</p>
+      <h2 id="ali-h" lang="tr">Ali<small>Peksarı</small></h2>
+      <p class="lead reveal">A civil engineer from <span lang="tr">Konya</span>, and the father of <span lang="tr">Gökhan</span> and <span lang="tr">Gökçe</span>. He studied at <span lang="tr">Selçuk</span> University and built his career in construction in Ankara.</p>
+      <div class="cols reveal">
+        <dl class="facts"><dt>Field</dt><dd>Civil engineering</dd><dt>Studied</dt><dd lang="tr">Selçuk Üniversitesi</dd><dt>School</dt><dd lang="tr">Konya Erkek Sanat Lisesi</dd><dt>Worked</dt><dd>Construction in Ankara, including <span lang="tr">Kurtuluş İnşaat</span></dd><dt>Children</dt><dd lang="tr"><a href="#gokhan">Gökhan Peksarı</a>, <a href="#gokce">Gökçe Peksarı Eroğlu</a></dd></dl>
+        <div class="story"><h3>The path</h3><ul>
+          <li><b lang="tr">Konya Erkek Sanat Lisesi</b>Secondary school in <span lang="tr">Konya</span>.</li>
+          <li><b lang="tr">Selçuk Üniversitesi</b>Studied civil engineering in <span lang="tr">Konya</span>.</li>
+          <li><b lang="tr">Kurtuluş İnşaat</b>Construction work in Ankara.</li></ul></div>
+      </div>
+      <nav class="pager" aria-label="Other profiles"><a href="#ege">← <span lang="tr">Ömer Ege</span></a><a href="#gokhan"><span lang="tr">Gökhan</span> →</a></nav>
+    </div>
+  </section>
+
   <section class="profile view" id="gokhan" tabindex="-1" aria-labelledby="gokhan-h">
     <div class="wrap">
       <a class="back" href="#family">← The family</a>
@@ -331,17 +365,17 @@
       <div class="intro">
         <div>
           <h2 id="gokhan-h" lang="tr">Gökhan<small>Peksarı</small></h2>
-          <p class="lead reveal">Chairman of Dogo, the İzmir design company he started with his sister <span lang="tr">Gökçe Eroğlu</span> in 2006.</p>
+          <p class="lead reveal">Co-founder of Dogo, the İzmir design company he started with his sister <span lang="tr">Gökçe Eroğlu</span> in 2006.</p>
         </div>
         <div class="walker"><img class="reveal" src="img/gokhan-walk.png" alt="Gökhan from behind, walking down a corridor in a black PEKSARI 2 hoodie" width="228" height="720"></div>
       </div>
       <div class="cols reveal">
-        <dl class="facts"><dt>Company</dt><dd>Dogo · <a href="https://www.dogostore.com/" target="_blank" rel="noopener">dogostore.com</a></dd><dt>Role</dt><dd>Chairman of the board</dd><dt>Founded</dt><dd>2006, İzmir</dd><dt>With</dt><dd><span lang="tr">Gökçe Peksarı Eroğlu</span>, his sister</dd><dt>Parents</dt><dd lang="tr">Ali Peksarı and Ayşe Melda Ağırbaşlı</dd><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/gokhan-peksari-82380839/" target="_blank" rel="noopener">View profile →</a></dd></dl>
+        <dl class="facts"><dt>Company</dt><dd>Dogo · <a href="https://www.dogostore.com/" target="_blank" rel="noopener">dogostore.com</a></dd><dt>Role</dt><dd>Co-founder</dd><dt>Founded</dt><dd>2006, İzmir</dd><dt>With</dt><dd><span lang="tr">Gökçe Peksarı Eroğlu</span>, his sister</dd><dt>Parents</dt><dd lang="tr"><a href="#ali">Ali Peksarı</a> and Ayşe Melda Ağırbaşlı</dd><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/gokhan-peksari-82380839/" target="_blank" rel="noopener">View profile →</a></dd></dl>
         <div class="story"><h3>The company</h3><ul><li><b>Original design, first</b>Dogo calls itself a design company before a shoemaker: footwear, bags and clothing from its own studio.</li><li><b>Vegan leather from day one</b>A choice made at the start and kept since.</li><li><b>A national design centre</b>Certified in 2017 by Turkey’s Ministry of Science, Industry and Technology, the third in İzmir.</li><li><b>Sold worldwide</b>Exported to dozens of markets, with its first US store opened in 2016.</li></ul></div>
       </div>
       <div class="story press reveal"><h3>In the press</h3><ul><li><a href="https://blog.dogostore.com/?p=2265" target="_blank" rel="noopener"><small>PARA Magazine · September 2019</small><b lang="tr">Interview with Gökhan and Gökçe Peksarı</b></a><span>The two founders on Dogo’s growth in Turkey and abroad. Via the Dogo blog.</span></li><li><a href="https://www.yeniasir.com.tr/ekonomi/2019/10/21/dunya-markasi-oldu-izmirde-basaramadi" target="_blank" rel="noopener"><small lang="tr">Yeni Asır · 21 October 2019</small><b lang="tr">Dünya markası oldu İzmir’de başaramadı</b></a><span>Interview on how Dogo became a global brand, and how it began with Gökçe.</span></li><li><a href="https://www.aa.com.tr/tr/ekonomi/ayakkabiyi-tuvale-donusturen-firmanin-ihracat-basarisi/1007196" target="_blank" rel="noopener"><small lang="tr">Anadolu Ajansı · 17 December 2017</small><b lang="tr">Ayakkabıyı tuvale dönüştüren firmanın ihracat başarısı</b></a><span>On turning shoes into a canvas, and Dogo’s export success.</span></li><li><a href="https://www.fintechdunyasi.com/dijitallesme-ve-e-ticaretteki-hiz-marka-basvurularina-da-yansidi/5263/" target="_blank" rel="noopener"><small lang="tr">Fintech Dünyası · 29 September 2021</small><b lang="tr">Dijitalleşme ve e-ticaretteki hız, marka başvurularına da yansıdı</b></a><span>Speaking on a panel about digitalisation, e-commerce and young brands.</span></li><li><a href="https://www.gazeteyenigun.com.tr/roportaj/17194422/peksari-buyuk-hedefler-sonsuz-inanc-ile-yola-ciktik" target="_blank" rel="noopener"><small lang="tr">Yenigün Gazetesi</small><b lang="tr">Peksarı: “Büyük hedefler sonsuz inanç ile yola çıktık”</b></a><span>Interview on starting Dogo as a family company.</span></li><li><a href="https://www.ceohaber.com/gokhan-peksari-kisisellestirilmis-iletisim-ile-donusum-oranlarini-arttiriyoruz/" target="_blank" rel="noopener"><small lang="tr">CEO Haber</small><b lang="tr">Gökhan Peksarı: “Kişiselleştirilmiş iletişim ile dönüşüm oranlarını arttırıyoruz!”</b></a><span>On personalised communication at dogostore.com.</span></li><li><a href="https://blog.dogostore.com/en/founding-father-dogo/" target="_blank" rel="noopener"><small>Dogo blog</small><b lang="tr">The Founding Father of DOGO</b></a><span>A Father’s Day interview about family and fatherhood.</span></li></ul></div>
       <p class="src">Sources: <a href="https://www.dogostore.com/sustainability" target="_blank" rel="noopener">dogostore.com</a> <a href="https://blog.dogostore.com/?p=2265" target="_blank" rel="noopener">Dogo blog: PARA Magazine interview</a></p>
-      <nav class="pager" aria-label="Other profiles"><a href="#ege">← <span lang="tr">Ömer Ege</span></a><a href="#gokce"><span lang="tr">Gökçe Eroğlu</span> →</a></nav>
+      <nav class="pager" aria-label="Other profiles"><a href="#ali">← <span lang="tr">Ali</span></a><a href="#gokce"><span lang="tr">Gökçe Eroğlu</span> →</a></nav>
     </div>
   </section>
 
@@ -351,9 +385,9 @@
       <img class="portrait" src="img/gokce.jpg" alt="Portrait of Gökçe Peksarı Eroğlu" width="112" height="112">
       <p class="eyebrow">Business · <span lang="tr">İzmir</span></p>
       <h2 id="gokce-h" lang="tr">Gökçe<small>Peksarı Eroğlu</small></h2>
-      <p class="lead reveal">Vice chair of Dogo. She and her brother Gökhan started it in 2006 because they both felt close to the world of design.</p>
+      <p class="lead reveal">Co-founder of Dogo. She and her brother Gökhan started it in 2006 because they both felt close to the world of design.</p>
       <div class="cols reveal">
-        <dl class="facts"><dt>Company</dt><dd>Dogo · <a href="https://www.dogostore.com/" target="_blank" rel="noopener">dogostore.com</a></dd><dt>Role</dt><dd>Vice chair of the board</dd><dt>Founded</dt><dd>2006, İzmir</dd><dt>With</dt><dd><span lang="tr">Gökhan Peksarı</span>, her brother</dd><dt>Married to</dt><dd lang="tr">Tuncay Eroğlu</dd><dt>Parents</dt><dd lang="tr">Ali Peksarı and Ayşe Melda Ağırbaşlı</dd><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/g%C3%B6k%C3%A7e-eroglu-b2456b62/" target="_blank" rel="noopener">View profile →</a></dd></dl>
+        <dl class="facts"><dt>Company</dt><dd>Dogo · <a href="https://www.dogostore.com/" target="_blank" rel="noopener">dogostore.com</a></dd><dt>Role</dt><dd>Co-founder</dd><dt>Founded</dt><dd>2006, İzmir</dd><dt>With</dt><dd><span lang="tr">Gökhan Peksarı</span>, her brother</dd><dt>Married to</dt><dd lang="tr">Tuncay Eroğlu</dd><dt>Parents</dt><dd lang="tr"><a href="#ali">Ali Peksarı</a> and Ayşe Melda Ağırbaşlı</dd><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/g%C3%B6k%C3%A7e-eroglu-b2456b62/" target="_blank" rel="noopener">View profile →</a></dd></dl>
         <div class="story"><h3>The company</h3><ul><li><b>Original design, first</b>Dogo calls itself a design company before a shoemaker: footwear, bags and clothing from its own studio.</li><li><b>Vegan leather from day one</b>A choice made at the start and kept since.</li><li><b>A national design centre</b>Certified in 2017 by Turkey’s Ministry of Science, Industry and Technology, the third in İzmir.</li><li><b>Sold worldwide</b>Exported to dozens of markets, with its first US store opened in 2016.</li></ul></div>
       </div>
       <div class="story press reveal"><h3>In the press</h3><ul><li><a href="https://blog.dogostore.com/?p=2265" target="_blank" rel="noopener"><small>PARA Magazine · September 2019</small><b lang="tr">Interview with Gökhan and Gökçe Peksarı</b></a><span>The two founders on Dogo’s growth in Turkey and abroad. Via the Dogo blog.</span></li><li><a href="https://www.yeniasir.com.tr/ekonomi/2019/10/21/dunya-markasi-oldu-izmirde-basaramadi" target="_blank" rel="noopener"><small lang="tr">Yeni Asır · 21 October 2019</small><b lang="tr">Dünya markası oldu İzmir’de başaramadı</b></a><span>Interview on how Dogo became a global brand, and how it began with Gökçe.</span></li></ul></div>
@@ -372,13 +406,14 @@
       <img class="portrait" src="img/eylul.jpg" alt="Portrait of Eylül Ece Peksarı" width="112" height="112">
       <p class="eyebrow">Design · Barcelona</p>
       <h2 id="eylul-h" lang="tr">Eylül Ece<small>Peksarı</small></h2>
-      <p class="lead reveal">A graphic designer working across branding, art direction, editorial and illustration. A graduate of IED Barcelona.</p>
+      <p class="lead reveal">A graphic designer at Summa Branding in Barcelona, working across branding, art direction, editorial and illustration. A graduate of IED Barcelona.</p>
       <div class="cols reveal">
-        <dl class="facts"><dt>Discipline</dt><dd>Graphic design</dd><dt>Focus</dt><dd>Branding, art direction, verbal identity, editorial, illustration</dd><dt>Studied</dt><dd>IED Barcelona</dd><dt>Site</dt><dd><a href="https://www.ecepeksari.com/" target="_blank" rel="noopener">ecepeksari.com</a></dd><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/eyl%C3%BCl-ece-peksar%C4%B1-b08192357/" target="_blank" rel="noopener">View profile →</a></dd></dl>
+        <dl class="facts"><dt>Now</dt><dd>Graphic designer, Summa Branding</dd><dt>Discipline</dt><dd>Graphic design</dd><dt>Focus</dt><dd>Branding, art direction, verbal identity, editorial, illustration</dd><dt>Studied</dt><dd>IED Barcelona</dd><dt>Site</dt><dd><a href="https://www.ecepeksari.com/" target="_blank" rel="noopener">ecepeksari.com</a></dd><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/eyl%C3%BCl-ece-peksar%C4%B1-b08192357/" target="_blank" rel="noopener">View profile →</a></dd></dl>
         <div class="story"><h3>Education</h3><ul>
           <li><b>American Collegiate Institute, <span lang="tr">İzmir</span></b>Secondary school at <span lang="tr">İzmir Amerikan Koleji</span>.</li>
           <li><b>Istituto Europeo di Design, Barcelona</b>Graduated in design from IED’s Barcelona campus.</li></ul></div>
       </div>
+      <div class="story exp reveal"><h3>Experience</h3><ul><li><small>Sep 2026 – present</small><b>Graphic Designer</b><em>Summa Branding · Barcelona</em><span>Full-time. Branding and graphic design.</span></li><li><small>Mar – Jun 2026</small><b>Graphic Design Intern</b><em>Summa Branding · Barcelona</em><span>Internship, leading to a full-time role.</span></li><li><small>Jul 2025</small><b>Graphic Design Intern</b><em><span lang="tr">İnce Fikirler Reklam Ajansı · İzmir</span></em><span>Internship at an advertising agency.</span></li><li><small>Jan – Feb 2025</small><b>Freelance Graphic Designer</b><em>Agosto Esquimal</em><span>Logo design.</span></li><li><small>Oct – Nov 2024</small><b>Freelance Graphic Designer</b><em>Holidays Production</em><span>Merch design and social media content.</span></li><li><small>Jun 2021 – Sep 2022</small><b>Graphic Designer</b><em>Lobscure Clarte · <span lang="tr">İzmir</span></em><span>Logo design and brand identity, social media content and art direction.</span></li></ul></div>
     </div>
     <section class="wormhole" aria-labelledby="wh-h">
       <div class="wh-stage">
@@ -408,7 +443,7 @@
       </div>
       <div class="story press reveal"><h3>In the press</h3><ul><li><a href="https://www.ntvspor.net/basketbol/omer-ege-peksari-ncaade-62a89a531193c50aa40e7097" target="_blank" rel="noopener"><small lang="tr">NTV Spor · 14 June 2022</small><b lang="tr">Ömer Ege Peksarı NCAA’de</b></a><span>On his full scholarship to Northern Iowa, after TOFAŞ and Akran Gemlik.</span></li><li><a href="https://unipanthers.com/news/2022/6/14/mens-basketball-ege-peskari-signed-to-panther-mens-basketball-roster" target="_blank" rel="noopener"><small>UNI Athletics · June 2022</small><b>Ege Peksari signed to Panther men’s basketball roster</b></a><span>Northern Iowa announces his signing.</span></li><li><a href="https://linehaber.com.tr/tofas-basketbol-takimi-alt-yapi-oyuncusu-omer-ege-peksar-ncaae-transfer-oldu/" target="_blank" rel="noopener"><small lang="tr">Line Haber · 2022</small><b lang="tr">TOFAŞ Basketbol Takımı altyapı oyuncusu Ömer Ege Peksarı NCAA’e transfer oldu</b></a><span>His move from TOFAŞ’s youth system to the NCAA.</span></li><li><a href="https://www.fanatik.com.tr/basketbol/tofas-omer-ege-peksari-ile-imzaladi-2233925" target="_blank" rel="noopener"><small lang="tr">Fanatik · 2021</small><b lang="tr">TOFAŞ, Ömer Ege Peksarı ile imzaladı</b></a><span>TOFAŞ signs him to a five-year professional contract.</span></li><li><a href="https://www.haberturk.com/tofas-altyapi-oyuncusu-omer-ege-peksari-ile-sozlesme-imzaladi-3147347-spor" target="_blank" rel="noopener"><small lang="tr">Habertürk · 2021</small><b lang="tr">TOFAŞ, altyapı oyuncusu Ömer Ege Peksarı ile sözleşme imzaladı</b></a><span>The same signing: from the youth team to the professional squad.</span></li><li><a href="https://wcfcourier.com/sports/college/uni/mens_basketball/college-mens-basketball-northern-iowa-panthers-uni-ben-jacobson-notebook-rj-taylor-wes-rubin-ege-peksari-illinois-state-redbirds/article_3fc43950-d048-11ee-92a1-e36340a00b93.html" target="_blank" rel="noopener"><small>WCF Courier</small><b>UNI freshman fits with Panthers plans</b></a><span>Northern Iowa notebook: coach Ben Jacobson on his passing.</span></li></ul></div>
       <p class="src">Sources: <a href="https://smusaints.com/sports/mens-basketball/roster/omer-ege-peksari/6468" target="_blank" rel="noopener">Saint Martin’s roster</a> <a href="https://smusaints.com/sports/mens-basketball/stats" target="_blank" rel="noopener">Saint Martin’s stats</a> <a href="https://unipanthers.com/news/2022/6/14/mens-basketball-ege-peskari-signed-to-panther-mens-basketball-roster" target="_blank" rel="noopener">UNI signing announcement</a></p>
-      <nav class="pager" aria-label="Other profiles"><a href="#eylul">← <span lang="tr">Eylül Ece</span></a><a href="#gokhan"><span lang="tr">Gökhan</span> →</a></nav>
+      <nav class="pager" aria-label="Other profiles"><a href="#eylul">← <span lang="tr">Eylül Ece</span></a><a href="#ali"><span lang="tr">Ali</span> →</a></nav>
     </div>
   </section>
 
@@ -513,7 +548,7 @@
       <p class="eyebrow">What we do</p>
       <h2 id="work-h">Three fields, one standard.</h2>
       <div class="grid">
-        <article class="world reveal"><h3>Business</h3><p>Dogostore, founded and run by a brother and sister.</p><p class="who" lang="tr">Gökhan · Gökçe Eroğlu</p><a class="go" href="https://www.dogostore.com/" target="_blank" rel="noopener">dogostore.com →</a></article>
+        <article class="world reveal"><h3>Business</h3><p>Dogostore, founded by a brother and sister.</p><p class="who" lang="tr">Gökhan · Gökçe Eroğlu</p><a class="go" href="https://www.dogostore.com/" target="_blank" rel="noopener">dogostore.com →</a></article>
         <article class="world reveal"><h3>Design</h3><p>Studied at IED Barcelona, one of Europe’s design schools.</p><p class="who" lang="tr">Eylül Ece</p><a class="go" href="https://www.ecepeksari.com/" target="_blank" rel="noopener">ecepeksari.com →</a></article>
         <article class="world reveal"><h3>Basketball</h3><p>Competing for Saint Martin’s University while studying computer science and mathematics.</p><p class="who" lang="tr">Ömer Ege</p><a class="go" href="https://smusaints.com/sports/mens-basketball/roster/omer-ege-peksari/6468" target="_blank" rel="noopener">Saint Martin’s roster →</a></article>
       </div>
