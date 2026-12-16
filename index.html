@@ -46,7 +46,7 @@
   .hero { background:var(--yellow); color:var(--black); min-height:100%; display:flex; flex-direction:column; justify-content:flex-end; padding:120px 0 clamp(32px, 6vw, 64px); overflow:hidden; }
   .hero .wrap { width:100%; position:relative; z-index:1; pointer-events:none; }
   .hero .wrap a, .hero .wrap dfn { pointer-events:auto; }
-  .hero canvas { position:absolute; inset:0; width:100%; height:100%; z-index:0; touch-action:none; }
+  .hero #pk { position:absolute; inset:0; width:100%; height:100%; z-index:0; touch-action:none; }
   .hero h1 .bl { display:inline-block; width:0; height:0; }
   .hero.pk-on h1 span { color:transparent; animation:none; }
   .next { display:inline-flex; align-items:center; gap:8px; min-height:44px; margin-top:20px; padding:0 20px; border-radius:999px;
@@ -55,7 +55,7 @@
   .next:active { transform:scale(.97); }
   .hero h1 { font:800 clamp(88px, 21vw, 340px)/.8 var(--sans); letter-spacing:-.055em; margin-left:-.04em; }
   .hero h1 span { display:inline-block; }
-  .hero h1 .gap { font-weight:inherit; margin-left:.14em; }   /* keeps “rı” from reading as “n” */
+  .hero h1 .gap { font-weight:inherit; margin-left:.085em; }   /* keeps “rı” from reading as “n” */
   .hero .meta { display:grid; grid-template-columns:1.2fr 1fr; gap:32px; margin-top:clamp(28px, 4vw, 48px); padding-top:20px; border-top:2px solid var(--black); }
   .hero .lead { font:600 clamp(22px, 2.6vw, 32px)/1.2 var(--sans); letter-spacing:-.015em; max-width:22ch; }
   .hero dfn { font-style:normal; font-size:15px; line-height:1.45; max-width:34ch; justify-self:end; }
@@ -277,6 +277,333 @@
   @media (prefers-reduced-motion:reduce) {
     .view, .view.active { transition:none; transform:none; } .hero h1 span { animation:none; } .person::before { transition:none; }
     .js .reveal { opacity:1; transform:none; transition:none; } }
+
+  /* ---------- Gadgets: from Bencho (bencho.dev), MIT. Scripts are in gadgets/ ---------- */
+/* ══ ASCII wake ════════════════════════════════════════════ */
+.asc {
+  position: relative;
+  cursor: pointer;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;}
+
+.asc-canvas { display: block; color: var(--black); }
+
+/* ══ Card swap ════════════════════════════════════════════
+   lab/CardSwap.tsx. A stack in depth; each card's slot arrives as
+   --t. Cards are the slab, a title row and a photo with a concentric
+   corner. No shadows: depth is the stack and a hairline edge */
+.csw {
+  position: relative;
+  user-select: none;
+  -webkit-user-select: none;}
+
+.csw-stage {
+  position: absolute;
+  left: 30px;
+  bottom: 24px;
+  /* flat, so paint order is the z-index: a card sent back goes behind
+     at once. The origin is the block's middle, where it was on .csw */
+  perspective: 1000px;
+  perspective-origin: 150px 95px;}
+
+/* a card is a photo in a thin slab frame, its corner concentric
+   with the photo's, and a solid label pill in the corner */
+.csw-card {
+  position: absolute;
+  inset: 0;
+  padding: 3px;
+  border-radius: 20px;
+  background: var(--paper);
+  color: var(--black);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--black) 12%, transparent);
+  transform: var(--t);
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+  backface-visibility: hidden;}
+
+.csw-card[data-front] { cursor: grab; touch-action: none; }
+
+.csw-card[data-front]:active { cursor: grabbing; }
+
+.csw-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 17px;
+  pointer-events: none;}
+
+.csw-tag {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--paper);
+  font-size: 13px;
+  font-weight: 500;
+  pointer-events: none;}
+
+/* ══ Eye tracker ═══════════════════════════════════════════
+   See lab/Watcher.tsx. The frame holds the largest ball the
+   Size knob allows, so the wall never rescales it. */
+.eyt {
+  width: 200px;
+  height: 200px;
+  display: grid;
+  place-items: center;}
+
+.eyt-ball {
+  width: var(--eyt-size, 100px);
+  height: var(--eyt-size, 100px);
+  overflow: visible;}
+
+/* the ball is the Fill's own slab and the eyes its ink: white
+   with dark eyes on a light fill, near-black with light eyes on
+   a dark one */
+.eyt-body { fill: var(--yellow); }
+
+.eyt-eye { fill: var(--black); }
+
+/* a press on the toy opens a chat bubble off its lower right: the
+   pet's bubble, its square corner pointing back at the face */
+.eyt { position: relative; }
+
+/* a press gives a little under the finger and springs back out */
+.eyt-ball[data-poke] {
+  cursor: pointer;
+  transform-origin: center;
+  transition: scale 420ms cubic-bezier(0.24, 1.34, 0.38, 1);
+  -webkit-tap-highlight-color: transparent;}
+
+.eyt-ball[data-poke]:active { scale: 0.96; transition-duration: 160ms; transition-timing-function: ease; }
+
+.eyt-say {
+  position: absolute;
+  left: calc(50% + var(--eyt-size, 100px) * 0.36);
+  top: calc(50% + var(--eyt-size, 100px) * 0.3);
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 34px;
+  padding: 0 16px;
+  border-radius: 6px 14px 14px 14px;
+  background: var(--black);
+  box-shadow: inset 0 -1.5px 0 rgba(0, 0, 0, 0.1);
+  color: var(--paper);
+  font-family: var(--text);
+  font-size: 13px;
+  font-weight: 400;
+  white-space: nowrap;
+  transform-origin: top left;
+  opacity: 0;
+  scale: 0.85;
+  pointer-events: none;
+  transition: opacity 160ms ease, scale 220ms cubic-bezier(0.24, 1.34, 0.38, 1), background-color 220ms ease;
+  letter-spacing: 0em;}
+
+.eyt-say[data-on] { opacity: 1; scale: 1; }
+
+.eyt-caret {
+  width: 1.5px;
+  height: 13px;
+  border-radius: 1px;
+  background: var(--paper);
+  animation: pet-caret 1s steps(1) infinite;}
+
+@keyframes pet-caret {
+  50% { opacity: 0; }}
+
+/* ══ Image compare ════════════════════════════════════════ */
+.cmp {
+  position: relative;
+  overflow: hidden;
+  touch-action: none;
+  cursor: pointer;
+  outline: none;
+  user-select: none;
+  -webkit-user-select: none;
+  background: var(--black);}
+
+.cmp:focus-visible { box-shadow: 0 0 0 2px var(--black); }
+
+.cmp-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  -webkit-user-drag: none;}
+
+/* no drift now: two separate photographs have to stay exactly in
+   register, or the x-ray stops lining up with the picture */
+.cmp-before { position: absolute; inset: 0; }
+
+/* a side made of anything, not a photograph (Bento's slop tile) */
+.cmp-layer { position: absolute; inset: 0; overflow: hidden; }
+
+.cmp-tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(23, 24, 26, 0.36);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: #fff;
+  font-family: var(--text);
+  font-size: 12px;
+  font-weight: 500;
+  pointer-events: none;
+  letter-spacing: 0em;}
+
+.cmp-tag.cmp-right { left: auto; right: 12px; }
+
+/* a label the line has reached is gone: a quick cut, not a fade along the drag */
+.cmp-tag { transition: opacity 120ms ease; }
+
+.cmp-tag[data-off] { opacity: 0; }
+
+/* the line is drawn, so it can bend: a 2px white curve with a
+   soft glow, over the whole block */
+.cmp-line {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.5));}
+
+.cmp-line path { fill: none; stroke: #fff; stroke-width: 2; }
+
+.cmp-grip { position: absolute; top: 0; bottom: 0; width: 0; pointer-events: none; }
+
+.cmp-knob {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 36px;
+  height: 36px;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--black);
+  box-shadow: 0 2px 12px rgba(23, 24, 26, 0.25);
+  transition: scale 220ms cubic-bezier(0.24, 1.34, 0.38, 1);}
+
+.cmp:hover .cmp-knob { scale: 1.08; }
+
+.cmp[data-held] .cmp-knob { scale: 0.9; }
+
+
+/* ══ Slingshot ════════════════════════════════════════════
+   gadgets/Slingshot.js. The ball, the band, the hoop and the aim are
+   written by the component */
+.sls {
+  position: relative;
+  height: 380px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--yellow);
+  color: var(--black);
+  font-family: var(--text);
+  user-select: none;
+  -webkit-user-select: none;}
+
+.sls:focus { outline: none; }
+
+.sls:focus-visible { box-shadow: 0 0 0 3px var(--paper), 0 0 0 6px var(--black); }
+
+.sls-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+
+/* the socket, and the band it becomes: one wash, hugging the ball */
+.sls-band { fill: color-mix(in srgb, var(--black) 14%, transparent); }
+
+.sls-line { fill: none; stroke: var(--black); stroke-width: 2; }
+
+.sls-board { stroke-width: 6; }
+
+.sls-rim { stroke-width: 7; stroke-linecap: round; }
+
+.sls-net { fill: none; stroke: var(--black); stroke-width: 1.5; }
+
+.sls-aim circle { fill: var(--black); }
+
+/* the sparks: the block's own ink; each carries its own fade */
+.sls-dust line { stroke: var(--black); stroke-linecap: round; }
+
+.sls-ball {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 50%;
+  background: var(--black);
+  cursor: grab;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity 160ms ease;}
+
+.sls-ball:active { cursor: grabbing; }
+
+/* a finger gets more to hold than the ball itself */
+.sls-ball::after { content: ""; position: absolute; inset: -14px; border-radius: 50%; }
+
+.sls-seams { display: block; width: 100%; height: 100%; border-radius: 50%; }
+
+.sls-seams path { fill: none; stroke: var(--yellow); stroke-width: 1.6; }
+
+.sls-score { position: absolute; top: 20px; left: 22px; display: flex; gap: 20px; font-size: 15px; font-weight: 500; }
+
+.sls-score b { font-weight: 700; font-variant-numeric: tabular-nums; }
+
+.sls-say { position: absolute; top: 46px; left: 22px; font: 700 28px/1.1 var(--sans); letter-spacing: -.02em; }
+
+/* Where each gadget sits on this site */
+/* The hidden games: gadgets/Games.js. What opens one looks like the page until you touch it */
+.egg { display:inline; padding:0; border:0; background:none; color:inherit; font:inherit; letter-spacing:inherit; text-align:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.pet-pic .egg { display:block; height:100%; transform-origin:50% 100%; transition:transform .35s cubic-bezier(.24,1.34,.38,1); }
+.egg:focus-visible { outline:3px solid var(--black); outline-offset:3px; }
+.pet-pic .egg:focus-visible { outline-offset:-3px; }
+@media (hover:hover) { .pet-pic .egg:hover { transform:scale(1.05); } .facts .egg:hover { background:var(--yellow); } small .egg:hover { letter-spacing:-.02em; } }
+small .egg { transition:letter-spacing .35s cubic-bezier(.24,1.34,.38,1); }
+.game { width:min(920px, calc(100vw - 24px)); max-width:none; max-height:calc(100dvh - 24px); margin:auto; padding:clamp(18px, 3vw, 32px); border:0; border-radius:28px; background:var(--paper); color:var(--black); overflow:auto; }
+.game::backdrop { background:rgba(17,17,17,.6); }
+.game[open] { animation:game-in .35s cubic-bezier(.2,.8,.2,1); }
+@keyframes game-in { from { opacity:0; transform:translateY(16px); } }
+.game-head { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; margin-bottom:18px; }
+.game h2 { font:700 clamp(28px, 4vw, 44px)/1.05 var(--sans); letter-spacing:-.03em; }
+.game-head p { margin-top:6px; font:400 17px/1.4 var(--text); color:#555; }
+.game-x, .kern-go { flex:none; min-height:44px; padding:0 20px; border:0; border-radius:999px; background:var(--black); color:var(--paper); font:600 15px var(--text); cursor:pointer; }
+.game-x:focus-visible, .kern-go:focus-visible, .kern-word button:focus-visible { outline:3px solid var(--black); outline-offset:3px; }
+.game-found { margin-top:14px; font:500 15px/1.4 var(--text); color:#6b6b6b; }
+.game .sls { touch-action:none; cursor:pointer; }
+.sls-score, .sls-say { pointer-events:none; }
+.sls.dark { background:var(--black); color:var(--paper); }
+.sls.kern { display:grid; place-items:center; cursor:default; }
+.kern-word { position:relative; font-family:var(--sans); font-weight:700; line-height:1.2; letter-spacing:0; white-space:nowrap; font-kerning:normal; }
+.kern-word button, .kern-word i { position:absolute; top:0; padding:0; border:0; background:none; font:inherit; color:var(--black); }
+.kern-word button { touch-action:none; cursor:ew-resize; }
+.kern-word button:disabled { opacity:.45; cursor:default; }
+.kern-word i { color:transparent; -webkit-text-stroke:2px var(--paper); }
+.kern-go { position:absolute; left:50%; bottom:24px; translate:-50% 0; }
+@media (prefers-reduced-motion:reduce) { .game[open] { animation:none; } .egg { transition:none !important; } }
+
+/* Where each gadget sits on this site */
+.hero #home-cube { flex:0 1 min(240px, 56vw); min-height:0; aspect-ratio:3/2; margin:auto; z-index:1; }
+#home-cube .asc-canvas { width:100%; height:100%; }
+.head-row { display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:24px; }
+#family-cards { flex:none; margin-top:-24px; }
+.csw-card[data-front], .cmp { touch-action:pan-y; }   /* a finger can still scroll the page past them */
+#work-eyes { height:140px; margin-right:56px; }
+#ege-compare { flex:none; }
+.head-row > div:first-child { flex:1 1 320px; min-width:0; }
+@media (max-width:820px) { #family-cards { zoom:.85; margin-top:0; } #work-eyes { margin:0; width:140px; } }
+@media (max-height:620px) { .hero #home-cube { display:none; } }
+@media (prefers-reduced-motion:reduce) { .csw-card, .cmp-knob, .eyt-ball, .eyt-say { transition:none !important; } .eyt-caret { animation:none; } }
 </style>
 </head>
 <body>
@@ -290,6 +617,7 @@
 <main>
   <section class="hero view" id="home" tabindex="-1" aria-labelledby="name">
     <canvas id="pk" aria-hidden="true"></canvas>
+    <div id="home-cube"></div>
     <div class="wrap">
       <h1 id="name" lang="tr"><span>Pek</span><span>sar<b class="gap">ı</b></span><i class="bl"></i></h1>
       <div class="meta">
@@ -301,8 +629,11 @@
 
   <section class="family dark view" id="family" tabindex="-1" aria-labelledby="fam">
     <div class="wrap">
-      <p class="eyebrow">The family</p>
-      <h2 id="fam">Five people, one name.</h2>
+      <div class="head-row">
+        <div><p class="eyebrow">The family</p>
+        <h2 id="fam">Five people, one name.</h2></div>
+        <div id="family-cards" aria-hidden="true"></div>
+      </div>
       <ul class="people">
         <li class="person reveal">
           <img class="thumb" src="img/ali.jpg" alt="" width="56" height="56">
@@ -358,7 +689,7 @@
           <li><b lang="tr">Emlak Konut and TOKİ</b>Construction work in <span lang="tr">İzmir</span>.</li></ul></div>
       </div>
       <figure class="pet samba">
-        <div class="pet-pic"><img class="reveal" src="img/samba.png" alt="Samba, a white long-haired cat, lying down" width="549" height="420"></div>
+        <div class="pet-pic"><button class="egg" type="button" data-game="tower"><img class="reveal" src="img/samba.png" alt="Samba, a white long-haired cat, lying down" width="549" height="420"></button></div>
         <figcaption><b>Samba</b><span><span lang="tr">Ali</span>’s cat.</span></figcaption>
       </figure>
       <nav class="pager" aria-label="Other profiles"><a href="#ege">← <span lang="tr">Ömer Ege</span></a><a href="#gokhan"><span lang="tr">Gökhan</span> →</a></nav>
@@ -383,7 +714,7 @@
       </div>
       <div class="story press reveal"><h3>In the press</h3><ul><li><a href="https://blog.dogostore.com/?p=2265" target="_blank" rel="noopener"><small>PARA Magazine · September 2019</small><b lang="tr">Interview with Gökhan and Gökçe Peksarı</b></a><span>The two founders on Dogo’s growth in Turkey and abroad. Via the Dogo blog.</span></li><li><a href="https://www.yeniasir.com.tr/ekonomi/2019/10/21/dunya-markasi-oldu-izmirde-basaramadi" target="_blank" rel="noopener"><small lang="tr">Yeni Asır · 21 October 2019</small><b lang="tr">Dünya markası oldu İzmir’de başaramadı</b></a><span>Interview on how Dogo became a global brand, and how it began with Gökçe.</span></li><li><a href="https://www.aa.com.tr/tr/ekonomi/ayakkabiyi-tuvale-donusturen-firmanin-ihracat-basarisi/1007196" target="_blank" rel="noopener"><small lang="tr">Anadolu Ajansı · 17 December 2017</small><b lang="tr">Ayakkabıyı tuvale dönüştüren firmanın ihracat başarısı</b></a><span>On turning shoes into a canvas, and Dogo’s export success.</span></li><li><a href="https://www.fintechdunyasi.com/dijitallesme-ve-e-ticaretteki-hiz-marka-basvurularina-da-yansidi/5263/" target="_blank" rel="noopener"><small lang="tr">Fintech Dünyası · 29 September 2021</small><b lang="tr">Dijitalleşme ve e-ticaretteki hız, marka başvurularına da yansıdı</b></a><span>Speaking on a panel about digitalisation, e-commerce and young brands.</span></li><li><a href="https://www.gazeteyenigun.com.tr/roportaj/17194422/peksari-buyuk-hedefler-sonsuz-inanc-ile-yola-ciktik" target="_blank" rel="noopener"><small lang="tr">Yenigün Gazetesi</small><b lang="tr">Peksarı: “Büyük hedefler sonsuz inanç ile yola çıktık”</b></a><span>Interview on starting Dogo as a family company.</span></li><li><a href="https://www.ceohaber.com/gokhan-peksari-kisisellestirilmis-iletisim-ile-donusum-oranlarini-arttiriyoruz/" target="_blank" rel="noopener"><small lang="tr">CEO Haber</small><b lang="tr">Gökhan Peksarı: “Kişiselleştirilmiş iletişim ile dönüşüm oranlarını arttırıyoruz!”</b></a><span>On personalised communication at dogostore.com.</span></li><li><a href="https://blog.dogostore.com/en/founding-father-dogo/" target="_blank" rel="noopener"><small>Dogo blog</small><b lang="tr">The Founding Father of DOGO</b></a><span>A Father’s Day interview about family and fatherhood.</span></li></ul></div>
       <figure class="pet">
-        <div class="pet-pic"><img class="reveal" src="img/odin.png" alt="Odin, a black dog with a chain collar, looking up and smiling" width="275" height="580"></div>
+        <div class="pet-pic"><button class="egg" type="button" data-game="fetch"><img class="reveal" src="img/odin.png" alt="Odin, a black dog with a chain collar, looking up and smiling" width="275" height="580"></button></div>
         <figcaption><b>Odin</b><span><span lang="tr">Gökhan</span>’s dog.</span></figcaption>
       </figure>
       <p class="src">Sources: <a href="https://www.dogostore.com/sustainability" target="_blank" rel="noopener">dogostore.com</a> <a href="https://blog.dogostore.com/?p=2265" target="_blank" rel="noopener">Dogo blog: PARA Magazine interview</a></p>
@@ -404,7 +735,7 @@
       </div>
       <div class="story press reveal"><h3>In the press</h3><ul><li><a href="https://blog.dogostore.com/?p=2265" target="_blank" rel="noopener"><small>PARA Magazine · September 2019</small><b lang="tr">Interview with Gökhan and Gökçe Peksarı</b></a><span>The two founders on Dogo’s growth in Turkey and abroad. Via the Dogo blog.</span></li><li><a href="https://www.yeniasir.com.tr/ekonomi/2019/10/21/dunya-markasi-oldu-izmirde-basaramadi" target="_blank" rel="noopener"><small lang="tr">Yeni Asır · 21 October 2019</small><b lang="tr">Dünya markası oldu İzmir’de başaramadı</b></a><span>Interview on how Dogo became a global brand, and how it began with Gökçe.</span></li></ul></div>
       <figure class="pet">
-        <div class="pet-pic"><img class="reveal" src="img/dori.png" alt="Dori, a tabby cat, held up on her hind legs" width="210" height="580"></div>
+        <div class="pet-pic"><button class="egg" type="button" data-game="dot"><img class="reveal" src="img/dori.png" alt="Dori, a tabby cat, held up on her hind legs" width="210" height="580"></button></div>
         <figcaption><b>Dori</b><span><span lang="tr">Gökçe</span>’s cat.</span></figcaption>
       </figure>
       <p class="src">Sources: <a href="https://www.dogostore.com/sustainability" target="_blank" rel="noopener">dogostore.com</a> <a href="https://blog.dogostore.com/?p=2265" target="_blank" rel="noopener">Dogo blog: PARA Magazine interview</a> <a href="https://futern.com/companies/DOGO/449dff9b8fa200b9" target="_blank" rel="noopener">futern.com: Dogo</a></p>
@@ -417,7 +748,7 @@
       <a class="back" href="#family">← The family</a>
       <img class="portrait" src="img/eylul.jpg" alt="Portrait of Eylül Ece Peksarı" width="112" height="112">
       <p class="eyebrow">Design · Barcelona</p>
-      <h2 id="eylul-h" lang="tr">Eylül Ece<small>Peksarı</small></h2>
+      <h2 id="eylul-h" lang="tr">Eylül Ece<small><button class="egg" type="button" data-game="kern">Peksarı</button></small></h2>
       <p class="lead reveal">A graphic designer at Summa Branding in Barcelona, working across branding, art direction, editorial and illustration. A graduate of IED Barcelona.</p>
       <div class="cols reveal">
         <dl class="facts"><dt>Now</dt><dd>Graphic designer, Summa Branding</dd><dt>Discipline</dt><dd>Graphic design</dd><dt>Focus</dt><dd>Branding, art direction, verbal identity, editorial, illustration</dd><dt>Studied</dt><dd>IED Barcelona</dd><dt>Site</dt><dd><a href="https://www.ecepeksari.com/" target="_blank" rel="noopener">ecepeksari.com</a></dd><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/eyl%C3%BCl-ece-peksar%C4%B1-b08192357/" target="_blank" rel="noopener">View profile →</a></dd></dl>
@@ -447,10 +778,15 @@
       <a class="back" href="#family">← The family</a>
       <img class="portrait" src="img/ege.jpg" alt="Portrait of Ömer Ege Peksarı" width="112" height="112">
       <p class="eyebrow">Basketball · Lacey, Washington</p>
+      <div class="head-row">
+        <div>
       <h2 id="ege-h" lang="tr">Ömer Ege<small>Peksarı</small></h2>
       <p class="lead reveal">A point guard for Saint Martin’s University in NCAA Division II, by way of Turkish club basketball and Turkey’s U20 national team. He studies computer science, with a minor in mathematics.</p>
+        </div>
+        <div id="ege-compare"></div>
+      </div>
       <div class="cols reveal">
-        <dl class="facts"><dt>Team</dt><dd><a href="https://smusaints.com/sports/mens-basketball/roster/omer-ege-peksari/6468" target="_blank" rel="noopener">Saint Martin’s Saints roster</a></dd><dt>Position</dt><dd>Point guard</dd><dt>Height</dt><dd>1.94 m · 6′4″</dd><dt>Level</dt><dd>NCAA Division II</dd><dt>Studies</dt><dd>Computer science, minor in mathematics</dd><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/omer-ege-peksari-44239129a/" target="_blank" rel="noopener">View profile →</a></dd></dl>
+        <dl class="facts"><dt>Team</dt><dd><a href="https://smusaints.com/sports/mens-basketball/roster/omer-ege-peksari/6468" target="_blank" rel="noopener">Saint Martin’s Saints roster</a></dd><dt>Position</dt><dd><button class="egg" type="button" data-game="hoop">Point guard</button></dd><dt>Height</dt><dd>1.94 m · 6′4″</dd><dt>Level</dt><dd>NCAA Division II</dd><dt>Studies</dt><dd>Computer science, minor in mathematics</dd><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/omer-ege-peksari-44239129a/" target="_blank" rel="noopener">View profile →</a></dd></dl>
         <div class="story"><h3>The path</h3><ul><li><b lang="tr">Anadolu Efes</b>Joined the youth team in İstanbul in 2018.</li><li><b lang="tr">TOFAŞ</b>Came up through the Bursa club’s youth system, signed a five-year professional contract in 2021 and played for its pilot team, <span lang="tr">Akran Gemlik</span>.</li><li><b>Turkey U20</b>Represented Turkey on the U20 national team.</li><li><b>University of Northern Iowa</b>Signed with the Panthers for 2022–23 (NCAA Division I).</li><li><b>Saint Martin’s University</b>Now plays for the Saints while studying computer science and mathematics.</li></ul></div>
       </div>
       <div class="story press reveal"><h3>In the press</h3><ul><li><a href="https://www.ntvspor.net/basketbol/omer-ege-peksari-ncaade-62a89a531193c50aa40e7097" target="_blank" rel="noopener"><small lang="tr">NTV Spor · 14 June 2022</small><b lang="tr">Ömer Ege Peksarı NCAA’de</b></a><span>On his full scholarship to Northern Iowa, after TOFAŞ and Akran Gemlik.</span></li><li><a href="https://unipanthers.com/news/2022/6/14/mens-basketball-ege-peskari-signed-to-panther-mens-basketball-roster" target="_blank" rel="noopener"><small>UNI Athletics · June 2022</small><b>Ege Peksari signed to Panther men’s basketball roster</b></a><span>Northern Iowa announces his signing.</span></li><li><a href="https://linehaber.com.tr/tofas-basketbol-takimi-alt-yapi-oyuncusu-omer-ege-peksar-ncaae-transfer-oldu/" target="_blank" rel="noopener"><small lang="tr">Line Haber · 2022</small><b lang="tr">TOFAŞ Basketbol Takımı altyapı oyuncusu Ömer Ege Peksarı NCAA’e transfer oldu</b></a><span>His move from TOFAŞ’s youth system to the NCAA.</span></li><li><a href="https://www.fanatik.com.tr/basketbol/tofas-omer-ege-peksari-ile-imzaladi-2233925" target="_blank" rel="noopener"><small lang="tr">Fanatik · 2021</small><b lang="tr">TOFAŞ, Ömer Ege Peksarı ile imzaladı</b></a><span>TOFAŞ signs him to a five-year professional contract.</span></li><li><a href="https://www.haberturk.com/tofas-altyapi-oyuncusu-omer-ege-peksari-ile-sozlesme-imzaladi-3147347-spor" target="_blank" rel="noopener"><small lang="tr">Habertürk · 2021</small><b lang="tr">TOFAŞ, altyapı oyuncusu Ömer Ege Peksarı ile sözleşme imzaladı</b></a><span>The same signing: from the youth team to the professional squad.</span></li><li><a href="https://wcfcourier.com/sports/college/uni/mens_basketball/college-mens-basketball-northern-iowa-panthers-uni-ben-jacobson-notebook-rj-taylor-wes-rubin-ege-peksari-illinois-state-redbirds/article_3fc43950-d048-11ee-92a1-e36340a00b93.html" target="_blank" rel="noopener"><small>WCF Courier</small><b>UNI freshman fits with Panthers plans</b></a><span>Northern Iowa notebook: coach Ben Jacobson on his passing.</span></li></ul></div>
@@ -558,8 +894,11 @@
 
   <section class="worlds view" id="work" tabindex="-1" aria-labelledby="work-h">
     <div class="wrap">
-      <p class="eyebrow">What we do</p>
-      <h2 id="work-h">Three fields, one standard.</h2>
+      <div class="head-row">
+        <div><p class="eyebrow">What we do</p>
+        <h2 id="work-h">Three fields, one standard.</h2></div>
+        <div id="work-eyes"></div>
+      </div>
       <div class="grid">
         <article class="world reveal"><h3>Business</h3><p>Dogostore, founded by a brother and sister.</p><p class="who" lang="tr">Gökhan · Gökçe Eroğlu</p><a class="go" href="https://www.dogostore.com/" target="_blank" rel="noopener">dogostore.com →</a></article>
         <article class="world reveal"><h3>Design</h3><p>Studied at IED Barcelona, one of Europe’s design schools.</p><p class="who" lang="tr">Eylül Ece</p><a class="go" href="https://www.ecepeksari.com/" target="_blank" rel="noopener">ecepeksari.com →</a></article>
@@ -777,6 +1116,19 @@ let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() 
 })();
 
 setView(location.hash.slice(1));
+</script>
+<script src="gadgets/ASCIIWake.js"></script>
+<script src="gadgets/CardSwap.js"></script>
+<script src="gadgets/EyeTracker.js"></script>
+<script src="gadgets/ImageCompare.js"></script>
+<script src="gadgets/Slingshot.js"></script>
+<script src="gadgets/Games.js"></script>
+<script>
+const spot = id => document.getElementById(id);
+ASCIIWake(spot('home-cube'));
+CardSwap(spot('family-cards'), { cards: [['ali', 'Ali'], ['gokhan', 'Gökhan'], ['gokce', 'Gökçe'], ['eylul', 'Eylül Ece'], ['ege', 'Ömer Ege']].map(([id, title]) => ({ id, title, src: `img/${id}.jpg` })) });
+EyeTracker(spot('work-eyes'), { size: 120, follow: 42, within: '.view' });
+ImageCompare(spot('ege-compare'), { before: 'img/ege-bw.jpg', after: 'img/ege.jpg', tags: ['B&W', 'Color'] });
 </script>
 </body>
 </html>
