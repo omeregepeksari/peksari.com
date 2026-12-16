@@ -1,4 +1,4 @@
-/* The hidden games: one in every profile, opened by something on the page
+/* The hidden games: at least one in every profile, opened by something on the page
    (any element with data-game). Each game is built when it opens and thrown
    away when it closes, so nothing runs behind the page. */
 (() => {
@@ -32,11 +32,11 @@ function stage(root, label, { reset, draw }) {
   const tick = now => {
     if (!root.isConnected) return;
     const w = root.clientWidth, r = Math.min(devicePixelRatio || 1, 2);
-    if (w !== W) { W = w; c.width = w * r; c.height = H * r; reset(W); }
+    if (w !== W) { W = w; c.width = w * r; c.height = root.clientHeight * r; reset(W); }
     const dt = Math.min(.033, (now - last) / 1000 || 0);
     last = now;
     g.setTransform(r, 0, 0, r, 0, 0);
-    g.clearRect(0, 0, W, H);
+    g.clearRect(0, 0, W, root.clientHeight);
     g.fillStyle = g.strokeStyle = INK;
     draw(g, dt, W);
     requestAnimationFrame(tick);
@@ -240,12 +240,108 @@ function kern(root) {
   lay();
 }
 
+/* ---------- Ege: three levels of BoxLogic, his own game (github.com/omeregepeksari/TryOuts) ----------
+   The maps are its levels 6, 8 and 9. `best` is the fewest moves each can be done in, found by searching every position. */
+function boxlogic(root) {
+  const LEVELS = [
+    { best: 19, map: `########
+#      #
+# $..$ #
+#  @   #
+# $..$ #
+#      #
+########` },
+    { best: 37, map: `#########
+#   #   #
+# $ # $ #
+#  ...  #
+# @ # $ #
+#   #   #
+#########` },
+    { best: 52, map: `########
+#  @   #
+# $ $  #
+### ## ###
+# $..$ #
+#  ..  #
+##########` }
+  ];
+  const TOP = 88, ROOM = 284;                                                              // the board sits between the score and the buttons
+  let n = 0, wall, target, crates, me, cols, rows, moves, won, from;
+  const at = (x, y) => crates.find(c => c.x === x && c.y === y);
+  const where = stage(root, 'BoxLogic. Arrow keys move, R starts the level again.', { reset() {}, draw(g, dt, W) {
+    const T = Math.floor(Math.min(46, (W - 24) / cols, ROOM / rows)), k = 1 - Math.exp(-24 * dt);
+    g.translate(Math.round((W - cols * T) / 2), TOP + Math.round((ROOM - rows * T) / 2));
+    for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+      if (wall[y][x]) g.fillRect(x * T, y * T, T + .5, T + .5);
+      else if (target[y][x]) { g.beginPath(); g.arc((x + .5) * T, (y + .5) * T, T * .2, 0, 7); g.lineWidth = 2; g.stroke(); }
+    }
+    for (const c of [...crates, me]) { c.px += (c.x - c.px) * k; c.py += (c.y - c.py) * k; }
+    for (const c of crates) {
+      const x = c.px * T + 4, y = c.py * T + 4, w = T - 8, home = target[c.y][c.x];
+      g.beginPath(); g.roundRect(x, y, w, w, 5); g.fillStyle = home ? INK : PAPER; g.fill(); g.lineWidth = 2; g.stroke();
+      if (home) { g.strokeStyle = YELLOW; g.lineWidth = 3; g.beginPath(); g.moveTo(x + w * .27, y + w * .52); g.lineTo(x + w * .44, y + w * .69); g.lineTo(x + w * .74, y + w * .33); g.stroke(); g.strokeStyle = INK; }
+      else g.strokeRect(x + w * .2, y + w * .2, w * .6, w * .6);
+    }
+    const x = (me.px + .5) * T, y = (me.py + .5) * T;
+    g.fillStyle = INK; g.beginPath(); g.arc(x, y, T * .34, 0, 7); g.fill();
+    g.fillStyle = YELLOW; g.beginPath(); g.arc(x - T * .13, y - T * .08, T * .07, 0, 7); g.arc(x + T * .13, y - T * .08, T * .07, 0, 7); g.fill();
+  } });
+  root.classList.add('box');
+  root.insertAdjacentHTML('beforeend', '<div class="sls-score"><span>Level <b></b></span><span>Moves <b></b></span><span>Best <b></b></span></div><p class="sls-say" aria-live="polite"></p><div class="box-go"><button type="button">Reset</button><button type="button" hidden></button></div>');
+  const [lv, mv, bs] = root.querySelectorAll('.sls-score b'), say = root.querySelector('.sls-say'), [again, next] = root.querySelectorAll('.box-go button');
+  const score = () => { lv.textContent = `${n + 1}/${LEVELS.length}`; mv.textContent = moves; bs.textContent = load('box-' + n) || '–'; };
+  function start(i) {
+    n = i; moves = 0; won = false; crates = [];
+    const map = LEVELS[n].map.split('\n');
+    rows = map.length; cols = map[0].length;
+    wall = map.map(r => [...r].map(c => c === '#')); target = map.map(r => [...r].map(c => c === '.'));
+    map.forEach((r, y) => [...r].forEach((c, x) => { const o = { x, y, px: x, py: y }; if (c === '$') crates.push(o); if (c === '@') me = o; }));
+    next.hidden = true; say.textContent = `Possible in ${LEVELS[n].best}.`;
+    score();
+  }
+  function step(dx, dy) {
+    if (won) return;
+    const x = me.x + dx, y = me.y + dy, c = at(x, y);
+    if (wall[y][x] || (c && (wall[y + dy][x + dx] || at(x + dx, y + dy)))) return;
+    if (c) { c.x += dx; c.y += dy; }
+    me.x = x; me.y = y; moves++;
+    if (crates.every(c => target[c.y][c.x])) {
+      won = true;
+      const b = +load('box-' + n), last = n === LEVELS.length - 1;
+      if (!b || moves < b) save('box-' + n, moves);
+      say.textContent = moves <= LEVELS[n].best ? 'Perfect. Can’t be beaten.' : last ? 'That’s all three.' : 'Solved.';
+      next.textContent = last ? 'Play again' : 'Next level'; next.hidden = false;
+    }
+    score();
+  }
+  again.onclick = () => { start(n); root.focus({ preventScroll: true }); };
+  next.onclick = () => { start((n + 1) % LEVELS.length); root.focus({ preventScroll: true }); };
+  root.addEventListener('keydown', e => {
+    const m = { ArrowUp: [0, -1], KeyW: [0, -1], ArrowDown: [0, 1], KeyS: [0, 1], ArrowLeft: [-1, 0], KeyA: [-1, 0], ArrowRight: [1, 0], KeyD: [1, 0] }[e.code];
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (m) { e.preventDefault(); step(...m); } else if (e.code === 'KeyR') start(n);
+  });
+  /* swipe to move, or tap the side you want to go to */
+  root.addEventListener('pointerdown', e => { from = e.target.closest('button') ? null : where(e); });
+  root.addEventListener('pointerup', e => {
+    if (!from) return;
+    const p = where(e), W = root.clientWidth, T = Math.floor(Math.min(46, (W - 24) / cols, ROOM / rows));
+    let dx = p.x - from.x, dy = p.y - from.y;
+    if (Math.hypot(dx, dy) < 16) { dx = p.x - (W - cols * T) / 2 - (me.x + .5) * T; dy = p.y - TOP - (ROOM - rows * T) / 2 - (me.y + .5) * T; }
+    from = null;
+    Math.abs(dx) > Math.abs(dy) ? step(Math.sign(dx), 0) : step(0, Math.sign(dy));
+  });
+  start(0);
+}
+
 const GAMES = {
   tower: ['Samba’s tower.', 'Tap to drop each floor. Line them up.', tower],
   fetch: ['Fetch, Odin.', 'Move Odin under the balls. Three misses and it’s over.', fetch],
   dot: ['Quick, Dori.', 'Tap the dot before it gets away. You have 20 seconds.', dot],
   kern: ['Space it out.', 'Drag the letters until the gaps look even. The first and last stay put.', kern],
-  hoop: ['Take a shot.', 'Pull the ball back and let go.', root => Slingshot(root)]
+  hoop: ['Take a shot.', 'Pull the ball back and let go.', root => Slingshot(root)],
+  box: ['BoxLogic.', 'Push every crate onto a circle. You can only push, never pull, and only one crate at a time. Move with the arrow keys, or swipe on a phone. Stuck? Press <kbd>R</kbd> or tap Reset to start the level again.', boxlogic]
 };
 
 const box = document.createElement('dialog');
@@ -266,8 +362,8 @@ document.addEventListener('click', e => {
   const found = new Set(load('found').split(',').filter(k => all.includes(k))).add(key);
   save('found', [...found]);
   box.querySelector('h2').textContent = title;
-  box.querySelector('.game-head p').textContent = how;
-  box.querySelector('.game-found').textContent = found.size === all.length ? 'You found all five.' : `${found.size} of ${all.length} found. Every profile hides one.`;
+  box.querySelector('.game-head p').innerHTML = how;
+  box.querySelector('.game-found').textContent = found.size === all.length ? 'You found them all.' : `${found.size} of ${all.length} found. Every profile hides at least one.`;
   box.showModal();
   const root = body.appendChild(document.createElement('div'));
   play(root);

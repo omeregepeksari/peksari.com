@@ -565,10 +565,10 @@
 /* Where each gadget sits on this site */
 /* The hidden games: gadgets/Games.js. What opens one looks like the page until you touch it */
 .egg { display:inline; padding:0; border:0; background:none; color:inherit; font:inherit; letter-spacing:inherit; text-align:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent; }
-.pet-pic .egg { display:block; height:100%; transform-origin:50% 100%; transition:transform .35s cubic-bezier(.24,1.34,.38,1); }
+.pet-pic .egg, .walker .egg { display:block; height:100%; transform-origin:50% 100%; transition:transform .35s cubic-bezier(.24,1.34,.38,1); }
 .egg:focus-visible { outline:3px solid var(--black); outline-offset:3px; }
-.pet-pic .egg:focus-visible { outline-offset:-3px; }
-@media (hover:hover) { .pet-pic .egg:hover { transform:scale(1.05); } .facts .egg:hover { background:var(--yellow); } small .egg:hover { letter-spacing:-.02em; } }
+.pet-pic .egg:focus-visible, .walker .egg:focus-visible { outline-offset:-3px; }
+@media (hover:hover) { .pet-pic .egg:hover, .walker .egg:hover { transform:scale(1.05); } .facts .egg:hover { background:var(--yellow); } small .egg:hover { letter-spacing:-.02em; } }
 small .egg { transition:letter-spacing .35s cubic-bezier(.24,1.34,.38,1); }
 .game { width:min(920px, calc(100vw - 24px)); max-width:none; max-height:calc(100dvh - 24px); margin:auto; padding:clamp(18px, 3vw, 32px); border:0; border-radius:28px; background:var(--paper); color:var(--black); overflow:auto; }
 .game::backdrop { background:rgba(17,17,17,.6); }
@@ -576,9 +576,12 @@ small .egg { transition:letter-spacing .35s cubic-bezier(.24,1.34,.38,1); }
 @keyframes game-in { from { opacity:0; transform:translateY(16px); } }
 .game-head { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; margin-bottom:18px; }
 .game h2 { font:700 clamp(28px, 4vw, 44px)/1.05 var(--sans); letter-spacing:-.03em; }
-.game-head p { margin-top:6px; font:400 17px/1.4 var(--text); color:#555; }
+.game-head p { margin-top:6px; max-width:62ch; font:400 15px/1.45 var(--text); color:#555; }
 .game-x, .kern-go { flex:none; min-height:44px; padding:0 20px; border:0; border-radius:999px; background:var(--black); color:var(--paper); font:600 15px var(--text); cursor:pointer; }
 .game-x:focus-visible, .kern-go:focus-visible, .kern-word button:focus-visible { outline:3px solid var(--black); outline-offset:3px; }
+#family .head-row h2 { margin-bottom:0; }
+.hint { margin:12px 0 clamp(24px, 4vw, 40px); font:400 14px/1.4 var(--text); color:var(--dim); }
+.game-head kbd { padding:1px 7px; border:1px solid currentColor; border-radius:5px; font:600 13px var(--text); }
 .game-found { margin-top:14px; font:500 15px/1.4 var(--text); color:#6b6b6b; }
 .game .sls { touch-action:none; cursor:pointer; }
 .sls-score, .sls-say { pointer-events:none; }
@@ -589,6 +592,12 @@ small .egg { transition:letter-spacing .35s cubic-bezier(.24,1.34,.38,1); }
 .kern-word button { touch-action:none; cursor:ew-resize; }
 .kern-word button:disabled { opacity:.45; cursor:default; }
 .kern-word i { color:transparent; -webkit-text-stroke:2px var(--paper); }
+.sls.box { height:440px; }
+.box-go { position:absolute; left:0; right:0; bottom:16px; display:flex; justify-content:center; gap:10px; }
+.box-go button { min-height:44px; padding:0 20px; border:2px solid var(--black); border-radius:999px; background:none; color:var(--black); font:600 15px var(--text); cursor:pointer; }
+.box-go button + button { background:var(--black); color:var(--paper); }
+.box-go button[hidden] { display:none; }
+.box-go button:focus-visible { outline:3px solid var(--black); outline-offset:3px; }
 .kern-go { position:absolute; left:50%; bottom:24px; translate:-50% 0; }
 @media (prefers-reduced-motion:reduce) { .game[open] { animation:none; } .egg { transition:none !important; } }
 
@@ -631,7 +640,8 @@ small .egg { transition:letter-spacing .35s cubic-bezier(.24,1.34,.38,1); }
     <div class="wrap">
       <div class="head-row">
         <div><p class="eyebrow">The family</p>
-        <h2 id="fam">Five people, one name.</h2></div>
+        <h2 id="fam">Five people, one name.</h2>
+        <p class="hint">Everyone has a hidden game on their profile. Click around to find it.</p></div>
         <div id="family-cards" aria-hidden="true"></div>
       </div>
       <ul class="people">
@@ -706,7 +716,7 @@ small .egg { transition:letter-spacing .35s cubic-bezier(.24,1.34,.38,1); }
           <h2 id="gokhan-h" lang="tr">Gökhan<small>Peksarı</small></h2>
           <p class="lead reveal">Co-founder of Dogo, the İzmir design company he started with his sister <span lang="tr">Gökçe Eroğlu</span> in 2006.</p>
         </div>
-        <div class="walker"><img class="reveal" src="img/gokhan-walk.png" alt="Gökhan from behind, walking down a corridor in a black PEKSARI 2 hoodie" width="228" height="720"></div>
+        <div class="walker"><button class="egg" type="button" data-game="hoop"><img class="reveal" src="img/gokhan-walk.png" alt="Gökhan from behind, walking down a corridor in a black PEKSARI 2 hoodie" width="228" height="720"></button></div>
       </div>
       <div class="cols reveal">
         <dl class="facts"><dt>Company</dt><dd>Dogo · <a href="https://www.dogostore.com/" target="_blank" rel="noopener">dogostore.com</a></dd><dt>Role</dt><dd>Co-founder</dd><dt>Founded</dt><dd>2006, İzmir</dd><dt>With</dt><dd><span lang="tr">Gökçe Peksarı Eroğlu</span>, his sister</dd><dt>Parents</dt><dd lang="tr"><a href="#ali">Ali Peksarı</a> and Ayşe Melda Ağırbaşlı</dd><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/gokhan-peksari-82380839/" target="_blank" rel="noopener">View profile →</a></dd></dl>
@@ -786,7 +796,7 @@ small .egg { transition:letter-spacing .35s cubic-bezier(.24,1.34,.38,1); }
         <div id="ege-compare"></div>
       </div>
       <div class="cols reveal">
-        <dl class="facts"><dt>Team</dt><dd><a href="https://smusaints.com/sports/mens-basketball/roster/omer-ege-peksari/6468" target="_blank" rel="noopener">Saint Martin’s Saints roster</a></dd><dt>Position</dt><dd><button class="egg" type="button" data-game="hoop">Point guard</button></dd><dt>Height</dt><dd>1.94 m · 6′4″</dd><dt>Level</dt><dd>NCAA Division II</dd><dt>Studies</dt><dd>Computer science, minor in mathematics</dd><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/omer-ege-peksari-44239129a/" target="_blank" rel="noopener">View profile →</a></dd></dl>
+        <dl class="facts"><dt>Team</dt><dd><a href="https://smusaints.com/sports/mens-basketball/roster/omer-ege-peksari/6468" target="_blank" rel="noopener">Saint Martin’s Saints roster</a></dd><dt>Position</dt><dd>Point guard</dd><dt>Height</dt><dd>1.94 m · 6′4″</dd><dt>Level</dt><dd>NCAA Division II</dd><dt>Studies</dt><dd><button class="egg" type="button" data-game="box">Computer science</button>, minor in mathematics</dd><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/omer-ege-peksari-44239129a/" target="_blank" rel="noopener">View profile →</a></dd></dl>
         <div class="story"><h3>The path</h3><ul><li><b lang="tr">Anadolu Efes</b>Joined the youth team in İstanbul in 2018.</li><li><b lang="tr">TOFAŞ</b>Came up through the Bursa club’s youth system, signed a five-year professional contract in 2021 and played for its pilot team, <span lang="tr">Akran Gemlik</span>.</li><li><b>Turkey U20</b>Represented Turkey on the U20 national team.</li><li><b>University of Northern Iowa</b>Signed with the Panthers for 2022–23 (NCAA Division I).</li><li><b>Saint Martin’s University</b>Now plays for the Saints while studying computer science and mathematics.</li></ul></div>
       </div>
       <div class="story press reveal"><h3>In the press</h3><ul><li><a href="https://www.ntvspor.net/basketbol/omer-ege-peksari-ncaade-62a89a531193c50aa40e7097" target="_blank" rel="noopener"><small lang="tr">NTV Spor · 14 June 2022</small><b lang="tr">Ömer Ege Peksarı NCAA’de</b></a><span>On his full scholarship to Northern Iowa, after TOFAŞ and Akran Gemlik.</span></li><li><a href="https://unipanthers.com/news/2022/6/14/mens-basketball-ege-peskari-signed-to-panther-mens-basketball-roster" target="_blank" rel="noopener"><small>UNI Athletics · June 2022</small><b>Ege Peksari signed to Panther men’s basketball roster</b></a><span>Northern Iowa announces his signing.</span></li><li><a href="https://linehaber.com.tr/tofas-basketbol-takimi-alt-yapi-oyuncusu-omer-ege-peksar-ncaae-transfer-oldu/" target="_blank" rel="noopener"><small lang="tr">Line Haber · 2022</small><b lang="tr">TOFAŞ Basketbol Takımı altyapı oyuncusu Ömer Ege Peksarı NCAA’e transfer oldu</b></a><span>His move from TOFAŞ’s youth system to the NCAA.</span></li><li><a href="https://www.fanatik.com.tr/basketbol/tofas-omer-ege-peksari-ile-imzaladi-2233925" target="_blank" rel="noopener"><small lang="tr">Fanatik · 2021</small><b lang="tr">TOFAŞ, Ömer Ege Peksarı ile imzaladı</b></a><span>TOFAŞ signs him to a five-year professional contract.</span></li><li><a href="https://www.haberturk.com/tofas-altyapi-oyuncusu-omer-ege-peksari-ile-sozlesme-imzaladi-3147347-spor" target="_blank" rel="noopener"><small lang="tr">Habertürk · 2021</small><b lang="tr">TOFAŞ, altyapı oyuncusu Ömer Ege Peksarı ile sözleşme imzaladı</b></a><span>The same signing: from the youth team to the professional squad.</span></li><li><a href="https://wcfcourier.com/sports/college/uni/mens_basketball/college-mens-basketball-northern-iowa-panthers-uni-ben-jacobson-notebook-rj-taylor-wes-rubin-ege-peksari-illinois-state-redbirds/article_3fc43950-d048-11ee-92a1-e36340a00b93.html" target="_blank" rel="noopener"><small>WCF Courier</small><b>UNI freshman fits with Panthers plans</b></a><span>Northern Iowa notebook: coach Ben Jacobson on his passing.</span></li></ul></div>
